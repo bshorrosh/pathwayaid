@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 -3 58 58">
+  <!-- The PathwayAid logo: the letter P drawn as a pathway, the red bar above it an enzyme name. -->
+  <style>
+    .ln { fill:none; stroke:#1f6b4a; stroke-width:6.5; stroke-linecap:round; stroke-linejoin:round; }
+    .hd { fill:#1f6b4a; stroke:#1f6b4a; stroke-width:1; stroke-linejoin:round; }
+    .en { fill:#b3141b; }
+    @media (prefers-color-scheme: dark) { .ln { stroke:#72d0a2; } .hd { fill:#72d0a2; stroke:#72d0a2; } .en { fill:#ff8a85; } }
+  </style>
+  <path class="ln" d="M18 10V46M18 10H40A10 10 0 0 1 50 20V24A10 10 0 0 1 40 34H31"/>
+  <path class="hd" d="M10 44 18 54 26 44ZM32 26 22.5 34 32 42Z"/>
+  <rect class="en" x="18" y="-1.5" width="24" height="4.5" rx="2.25"/>
+</svg>

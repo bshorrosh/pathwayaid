@@ -1,0 +1,112 @@
+/* The playground's own layout: the examples list, the editor beside its drawing, the split parts, the larger view.
+   Colors, type, the top bar and buttons are the site's (shared/site.css). */
+.layout { display:flex; flex-wrap:wrap; align-items:stretch; min-height:calc(100vh - var(--top-h, 69px)); }
+/* The examples list scrolls on its own and stays in view while the page scrolls. */
+.examples { flex:1 1 220px; max-width:260px; background:var(--sheet); border-right:1px solid var(--rule); padding:20px 12px 28px;
+  position:sticky; top:var(--top-h, 69px); align-self:flex-start; height:calc(100vh - var(--top-h, 69px)); overflow-y:auto; overscroll-behavior:contain; }
+.examples > h2 { font-size:16px; font-weight:600; padding:18px 10px 4px; }
+.examples > p { margin:0 0 14px; padding:0 10px; font-size:13px; color:var(--muted); }
+/* A group's name: darkest text, bold, a hairline above it after the first; its examples indented under it. */
+.examples h3 { font-size:13px; font-weight:600; color:var(--ink); padding:12px 10px 4px; border-top:1px solid var(--hair); }
+.examples h3:first-of-type { border-top:0; padding-top:4px; }
+/* A section (Dynamic, Hand-built): opens and closes; its note muted beside the name. */
+.examples details { margin:0 0 6px; }
+.examples summary { cursor:pointer; font-size:15px; font-weight:600; color:var(--ink); padding:8px 10px; border-radius:6px; }
+.examples summary:hover { background:var(--hover); }
+.examples summary span { display:block; font-size:12px; font-weight:400; color:var(--muted); }
+.examples ul { list-style:none; margin:0 0 14px; padding:0; }
+.examples button { display:block; width:100%; text-align:left; min-height:36px; padding:6px 10px 6px 20px; border:0; border-radius:6px; background:transparent; color:var(--soft); }
+/* The writer's own figure, over the examples, and what starts it again. */
+.examples #newFigure { width:auto; margin:6px 10px 0; padding:0 14px; border:1px solid var(--field); background:var(--sheet); color:var(--ink); }
+.examples #ownFigure { padding-left:10px; font-size:16px; font-weight:600; }
+.examples button:hover { background:var(--hover); }
+.examples button[aria-pressed=true] { background:var(--chain-tint); color:var(--chain-deep); font-weight:500; }
+/* Too narrow for the list beside the figure: the list above it, no longer following the page (it would cover the editor). */
+@media (max-width:900px) { .examples { flex-basis:100%; position:static; height:auto; max-width:none; max-height:40vh; overflow:auto; border-right:0; border-bottom:1px solid var(--rule); } }
+
+main { flex:999 1 640px; min-width:0; padding:20px 28px 0; display:flex; flex-direction:column; gap:16px; }
+main .site-foot { margin:auto -28px 0; }
+.head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 24px; }
+.head .group { font-size:13px; color:var(--muted); }
+.head h1 { font-size:24px; font-weight:600; letter-spacing:-.01em; }
+.head p { margin:2px 0 0; color:var(--soft); max-width:68ch; min-height:1.5em; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+.controls label { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--soft); }
+.splitting { position:relative; }
+.splitting[hidden], .dirs[hidden], .themes[hidden], .controls label[hidden] { display:none; }
+.split-row { display:flex; align-items:center; gap:10px; }
+/* Under the button, outside the row's height, so Look, Parts and the button stay on one line. */
+.split-note { position:absolute; top:calc(100% + 4px); right:0; font-size:13px; color:var(--muted); white-space:nowrap; }
+.split-note .error { font:inherit; color:var(--err); }
+select { min-height:40px; padding:0 10px; border:1px solid var(--field); border-radius:6px; background:var(--sheet); }
+.themes { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+.themes > span { font-size:14px; color:var(--soft); }
+.themes label { font-size:14px; }
+
+.sheet { background:var(--sheet); border:1px solid var(--rule); border-radius:10px; display:flex; flex-wrap:wrap; overflow:hidden; }
+.pane { min-width:0; display:flex; flex-direction:column; }
+.pane.text { flex:1 1 520px; border-right:1px solid var(--rule); }
+.pane.drawing { flex:1 1 480px; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; min-height:56px; padding:6px 12px 6px 16px; border-bottom:1px solid var(--hair); }
+.bar h2 { font-size:14px; font-weight:600; }
+.bar .aside { font-size:13px; color:var(--muted); }
+
+/* The editor: a colored copy of the text under a transparent textarea, both on the same grid. */
+/* The text scrolls inside the editor, which fits the window below the top bar (at least 460px). */
+.editor { position:relative; flex-grow:1; display:grid; grid-template-rows:minmax(0, 1fr); min-height:460px;
+  height:calc(100vh - var(--top-h, 69px) - 150px); font:12px/1.8 var(--mono); }
+.editor > * { grid-area:1 / 1; margin:0; padding:14px 16px 20px 56px; border:0; font:inherit; white-space:pre; overflow:auto; tab-size:2; }
+.editor pre { color:var(--ink); pointer-events:none; overflow:hidden; }
+.editor textarea { resize:none; background:transparent; color:transparent; caret-color:var(--ink); outline:none; }
+.editor textarea::selection { background:var(--select); color:transparent; }
+.editor:focus-within { box-shadow:inset 0 0 0 2px var(--chain); }
+.gutter { position:absolute; left:0; top:0; bottom:0; width:44px; padding:14px 8px 20px 0; text-align:right; color:var(--line-no); overflow:hidden; pointer-events:none; user-select:none; font:12px/1.8 var(--mono); }
+.t-kw { color:var(--chain); font-weight:500; }
+.t-arrow { color:var(--chain); font-weight:500; }
+.t-enzyme { color:var(--enzyme); font-weight:500; }
+.t-opt { color:var(--opt); }
+.t-id { color:var(--id); }
+.t-comment { color:var(--comment); font-style:italic; }
+
+.dirs { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--soft); }
+.dirs > div { display:flex; border:1px solid var(--field); border-radius:8px; background:var(--well); padding:3px; gap:2px; }
+.dirs button { min-width:52px; min-height:34px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:var(--soft); font-size:13px; }
+.dirs button[aria-pressed=true] { background:var(--chain-btn); color:var(--on-chain); font-weight:500; }
+
+.plate { flex-grow:1; min-height:420px; padding:32px 24px; display:flex; overflow:auto;
+  background-color:var(--paper); background-image:linear-gradient(var(--paper-grid) 1px, transparent 1px), linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px); background-size:20px 20px; }
+.plate svg { max-width:100%; height:auto; display:block; margin:auto; flex-shrink:0; cursor:zoom-in; }
+.plate > .error { margin:auto; }
+.zoom { display:flex; align-items:center; gap:4px; }
+.zoom .btn { min-width:36px; padding:0 10px; }
+.drawing > .bar .dirs, .drawing > .bar .zoom, .drawing > .bar .chips { margin-left:auto; }
+.drawing > .bar .chips { display:flex; align-items:center; }
+.drawing > .bar :is(.zoom, .chips) { gap:2px; padding:3px; border:1px solid var(--field); border-radius:8px; background:var(--well); }
+.drawing > .bar :is(.zoom, .chips) .btn { min-height:34px; min-width:34px; padding:0 8px; border:0; border-radius:6px; background:transparent; color:var(--soft); font-size:13px; }
+.drawing > .bar :is(.zoom, .chips) .btn:hover:not(:disabled) { background:var(--sheet); color:var(--ink); }
+#enlarge { font-size:15px; }
+.zoom-level { min-width:48px; text-align:center; font:12px var(--mono); color:var(--soft); }
+#big { width:calc(100vw - 48px); height:calc(100vh - 48px); max-width:none; max-height:none; padding:0; border:1px solid var(--rule); border-radius:12px; background:var(--sheet); color:var(--ink); }
+#big[open] { display:flex; flex-direction:column; }
+#big::backdrop { background:rgba(20, 24, 22, .55); }
+#big .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 8px 8px 16px; border-bottom:1px solid var(--hair); }
+#big h2 { margin:0; font-size:15px; font-weight:600; }
+#big .right { display:flex; align-items:center; gap:12px; }
+#big .plate { min-height:0; }
+#big .plate svg { max-width:none; cursor:default; }
+/* Bigger than its box: a hand to drag it with, closed while dragging. */
+.plate.pannable svg { cursor:grab; user-select:none; }
+.plate.dragging, .plate.dragging svg { cursor:grabbing; }
+.foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; padding:6px 8px 6px 16px; border-top:1px solid var(--hair); font-size:13px; color:var(--muted); min-height:52px; }
+.foot .downloads { display:flex; gap:6px; }
+.values { border-top:1px solid var(--rule); background:var(--drawer); }
+.values .bar { border-bottom:0; padding:8px 8px 8px 16px; }
+.values .bar p { margin:0; font-size:13px; color:var(--muted); }
+.values pre { margin:0; padding:4px 16px 16px; max-height:220px; overflow:auto; font:12px/1.65 var(--mono); color:var(--soft); }
+.error { color:var(--err); white-space:pre-wrap; font:13px/1.5 var(--mono); }
+
+#partsTitle { font-size:18px; font-weight:600; margin-top:8px; }
+#parts { display:flex; flex-direction:column; gap:16px; }
+#parts .out { background:var(--paper); }
+#parts .out { padding:16px; overflow:auto; }
+#parts .out svg { max-width:100%; height:auto; cursor:zoom-in; }

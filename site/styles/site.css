@@ -1,0 +1,68 @@
+/* The site's shared look: colors (light and dark), type, the top bar, the theme switch and buttons.
+   Used by the playground and the guide. */
+:root {
+  --ink:#231f20; --muted:#5b625e; --soft:#3f4541; --bench:#eef1ef; --sheet:#fff; --rule:#d5dad7;
+  --hair:#e4e8e5; --field:#c9d0cc; --chain:#1f6b4a; --chain-tint:#eaf2ee; --chain-deep:#134a33; --enzyme:#b3141b;
+  --id:#7a5a12; --comment:#6b726e; --err:#b3141b; --opt:#6b6b64; --line-no:#8e9690; --select:#cfe3d8;
+  --hover:#f2f5f3; --well:#f6f8f7; --drawer:#f8faf9; --on-chain:#fff; --chain-btn:#1f6b4a;
+  /* The drawing's paper stays light in both themes: figures are drawn for white paper. */
+  --paper:#fff; --paper-grid:#eef2ef;
+  --mono:'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+/* Dark: the page around the drawing. Chosen in the top bar, or the system's when 'System' is chosen (shared/theme.ts
+   says which on the page). */
+:root[data-theme=dark] {
+  --ink:#e6ebe8; --muted:#a3aca7; --soft:#c3cbc6; --bench:#121614; --sheet:#1b201e; --rule:#323a36;
+  --hair:#29302d; --field:#4a534e; --chain:#72d0a2; --chain-tint:#203a2e; --chain-deep:#a9e8c7; --enzyme:#ff8a85;
+  --id:#e2b864; --comment:#8f9893; --err:#ff8a85; --opt:#9aa19c; --line-no:#6f7873; --select:#2c4a3b;
+  --hover:#242a27; --well:#151a18; --drawer:#171c1a; --on-chain:#fff; --chain-btn:#2b7a56;
+  --paper:#f4f6f5; --paper-grid:#e3e8e5;
+  color-scheme:dark;
+}
+* { box-sizing:border-box; }
+/* Scroll bars in the theme's shade: thin, a soft gray-green thumb on a clear track (light and dark). */
+* { scrollbar-width:thin; scrollbar-color:var(--field) transparent; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width:8px; height:8px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--field); border-radius:4px; }
+  ::-webkit-scrollbar-thumb:hover { background:var(--line-no); }
+}
+body { margin:0; background:var(--bench); color:var(--ink); font:14px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+a { color:var(--chain); } a:hover { color:var(--chain-deep); }
+button, select { font:inherit; color:var(--ink); }
+button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--chain); outline-offset:2px; }
+h1, h2, h3 { margin:0; }
+
+.top { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; align-items:center; gap:12px 32px; padding:14px 28px; background:var(--sheet); border-bottom:1px solid var(--rule); }
+@media (max-width:720px) { .top { position:static; } }
+.brand { display:flex; align-items:baseline; gap:12px; }
+.brand b { font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.brand b .aid { color:var(--chain); font-style:italic; }
+/* The logo: the letter P drawn as a pathway -- the stem an arrow, the bowl a loop, the red bar above it an
+   enzyme name over its arrow. In the name it stands for the P, in the ink of the word so that 'Pathway'
+   reads as one word and only 'Aid' is green: its stem ends on the baseline, the arrowhead hangs below
+   like a descender. Colors follow the theme (the tab icon, favicon.svg, keeps the P green). */
+.logo-p { height:1.22em; width:calc(1.22em * 50 / 64); vertical-align:-0.267em; margin-right:-0.03em; overflow:visible; }
+.logo-p .ln { fill:none; stroke:var(--ink); stroke-width:6.5; stroke-linecap:round; stroke-linejoin:round; }
+.logo-p .hd { fill:var(--ink); stroke:var(--ink); stroke-width:1; stroke-linejoin:round; }
+.logo-p .en { fill:var(--enzyme); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.brand small { font-size:13px; color:var(--muted); }
+.top nav { display:flex; gap:4px; flex-grow:1; }
+.theme-pick { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--soft); }
+.theme-pick > div { display:flex; border:1px solid var(--field); border-radius:8px; background:var(--well); padding:3px; gap:2px; }
+.theme-pick button { min-height:34px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:var(--soft); font-size:13px; }
+.top nav a { text-decoration:none; padding:8px 12px; border-radius:6px; color:var(--soft); }
+.top nav a[aria-current] { background:var(--chain-tint); color:var(--chain-deep); font-weight:500; }
+.theme-pick button[aria-pressed=true] { background:var(--chain-btn); color:var(--on-chain); font-weight:500; }
+.btn { min-height:40px; padding:0 12px; border:1px solid var(--field); border-radius:6px; background:var(--sheet); }
+.btn.go { background:var(--chain-btn); border-color:var(--chain-btn); color:var(--on-chain); font-weight:500; }
+.btn:disabled { opacity:.6; cursor:default; }
+
+/* The foot stays in view at the bottom of the window (not on a phone, where the page's end has it). */
+.site-foot { position:sticky; bottom:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; padding:7px 28px; background:var(--sheet); border-top:1px solid var(--rule); font-size:13px; color:var(--muted); }
+@media (max-width:720px) { .site-foot { position:static; } }
+.site-foot p { margin:0; }

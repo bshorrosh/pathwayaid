@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic or hand-built | PathwayAid guide</title>
+<!-- Written by npm run build from docs/DYNAMIC_OR_HAND_BUILT.md: edit that, not this. -->
+<meta name="description" content="Write the reactions, and PathwayAid arranges and draws the figure in your browser. Free to use.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PathwayAid">
+<meta property="og:title" content="Dynamic or hand-built | PathwayAid guide">
+<meta property="og:description" content="Write the reactions, and PathwayAid arranges and draws the figure in your browser. Free to use.">
+<meta property="og:image" content="https://bshorrosh.github.io/pathwayaid/site/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="../dist/site/head.js?v=f72676c459"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles/site.css?v=c332931c68">
+<link rel="stylesheet" href="styles/guide.css?v=deb55b5bdb">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b><svg class="logo-p" viewBox="7 -4 50 64" aria-hidden="true"><path class="ln" d="M18 10V46M18 10H40A10 10 0 0 1 50 20V24A10 10 0 0 1 40 34H31"/><path class="hd" d="M10 44 18 54 26 44ZM32 26 22.5 34 32 42Z"/><rect class="en" x="18" y="-1.5" width="24" height="4.5" rx="2.25"/></svg><span class="sr-only">P</span>athway<span class="aid">Aid</span></b><small>Pathway figures from plain text</small></div>
+  <nav aria-label="Main">
+    <a href="playground.html">Playground</a>
+    <a href="start.html" aria-current="page">Guide</a>
+  </nav>
+  <div class="theme-pick" role="group" aria-label="Theme">Theme
+    <div><button type="button" data-theme-pick="system">System</button><button type="button" data-theme-pick="light">Light</button><button type="button" data-theme-pick="dark">Dark</button></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="Contents">
+    <a class="back" href="playground.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to the playground</a>
+    <h2>Guide</h2>
+    <ol class="chapters">
+      <li><a href="start.html">Get started</a></li>
+      <li><a href="syntax.html">Syntax</a></li>
+      <li><a href="dynamic.html" aria-current="page">Dynamic or hand-built</a></li>
+      <li><a href="structures.html">Structure templates</a></li>
+    </ol>
+    <h2>In this chapter</h2>
+    <details open><summary>The three ways</summary><ul>
+        <li><a href="#dynamic">Dynamic</a></li>
+        <li><a href="#partly-by-hand">Partly by hand</a></li>
+        <li><a href="#hand-built">Hand-built</a></li>
+        <li><a href="#which-one-to-choose">Which one to choose</a></li>
+    </ul></details>
+    <details><summary>Change only some parts</summary><ul>
+        <li><a href="#arrange-one-compartment">Arrange one compartment</a></li>
+        <li><a href="#arrange-it-with-a-grid">Arrange it with a grid</a></li>
+        <li><a href="#put-only-some-molecules-in-a-grid">Put only some molecules in a grid</a></li>
+        <li><a href="#move-a-name">Move a name</a></li>
+        <li><a href="#change-the-spacing">Change the spacing</a></li>
+        <li><a href="#what-you-can-set">What you can set</a></li>
+        <li><a href="#what-needs-a-hand-built-figure">What needs a hand-built figure</a></li>
+    </ul></details>
+    <details><summary>Take over a dynamic figure</summary><ul>
+        <li><a href="#see-the-values">See the values</a></li>
+        <li><a href="#keep-one-value">Keep one value</a></li>
+        <li><a href="#take-over-everything">Take over everything</a></li>
+        <li><a href="#move-something">Move something</a></li>
+        <li><a href="#add-something">Add something</a></li>
+    </ul></details>
+    <details><summary>Split a large figure</summary><ul>
+        <li><a href="#the-whole-figure">The whole figure</a></li>
+        <li><a href="#split-it">Split it</a></li>
+        <li><a href="#part-1">Part 1</a></li>
+        <li><a href="#part-2">Part 2</a></li>
+        <li><a href="#change-a-part">Change a part</a></li>
+        <li><a href="#what-can-be-split">What can be split</a></li>
+    </ul></details>
+  </nav>
+  <article>
+<h1 id="dynamic-or-hand-built">Dynamic or hand-built</h1>
+<p>You can let PathwayAid place everything, place everything yourself, or do some of each.</p>
+<h2 id="the-three-ways">The three ways</h2>
+<h3 id="dynamic">Dynamic</h3>
+<div class="example"><pre><code>direction LR
+A --&gt; B : E1 (in: ATP; out: ADP)
+B --&gt; C : E2
+B --&gt; D : E3
+C --&gt; E : E4</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="476.3" height="212.3" viewBox="0 0 433 193" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 39.9,61.5 L 131.1,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="84.966064453125" y="76.3">E1</tspan></text><path d="M 100.77,43.12 L 102.07,44.13 L 100.91,46.36 L 99.74,48.40 L 98.57,50.25 L 97.37,51.97 L 96.11,53.65 L 94.79,55.23 L 93.44,56.71 L 92.07,58.04 L 90.70,59.21 L 89.34,60.16 L 88.01,60.89 L 86.74,61.34 L 85.53,61.50 L 84.49,61.42 L 83.46,61.18 L 82.44,60.79 L 81.45,60.24 L 80.46,59.55 L 79.50,58.73 L 78.56,57.77 L 77.63,56.68 L 76.72,55.47 L 75.82,54.15 L 74.95,52.70 L 74.09,51.15 L 73.24,49.48 L 72.42,47.71 L 71.61,45.84 L 70.81,43.88 L 70.04,41.81 L 69.28,39.66 L 68.54,37.42 L 69.80,36.62 L 70.53,38.82 L 71.27,40.93 L 72.03,42.95 L 72.80,44.86 L 73.58,46.68 L 74.38,48.39 L 75.20,49.99 L 76.02,51.48 L 76.86,52.86 L 77.70,54.11 L 78.55,55.24 L 79.41,56.25 L 80.28,57.13 L 81.15,57.87 L 82.02,58.48 L 82.89,58.96 L 83.77,59.30 L 84.66,59.51 L 85.54,59.58 L 86.57,59.45 L 87.65,59.08 L 88.78,58.48 L 89.97,57.66 L 91.18,56.64 L 92.42,55.43 L 93.68,54.05 L 94.93,52.51 L 96.16,50.85 L 97.37,49.09 L 98.52,47.25 L 99.64,45.29 Z M 103.04,40.39 L 102.40,51.35 L 102.21,51.11 L 102.03,50.88 L 101.84,50.66 L 101.64,50.44 L 101.44,50.24 L 101.24,50.04 L 101.03,49.84 L 100.82,49.66 L 100.61,49.48 L 100.39,49.31 L 100.17,49.15 L 99.95,48.99 L 99.72,48.85 L 99.49,48.71 L 99.25,48.57 L 99.01,48.45 L 98.77,48.33 L 98.52,48.22 L 98.27,48.12 L 98.01,48.03 L 97.75,47.94 L 97.49,47.86 L 97.22,47.79 L 96.95,47.73 L 96.68,47.67 L 96.40,47.62 L 96.12,47.58 L 95.84,47.54 L 95.55,47.52 L 95.25,47.50 L 94.96,47.49 L 94.66,47.48 L 94.66,47.48 Z" style="fill:#939598;stroke:none" />
+<path d="M 153.5,76.0 L 153.5,136.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,142.966064453125,105.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="142.966064453125" y="109.8">E3</tspan></text></g>
+<path d="M 164.8,61.5 L 255.7,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="209.966064453125" y="76.3">E2</tspan></text>
+<path d="M 290.2,61.5 L 380.8,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="334.966064453125" y="76.3">E4</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="28.466064453125" y="65.8">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="65.8">B</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="64.2811279296875" y="33.5">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="106.7811279296875" y="33.5">ADP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="165.8">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="278.466064453125" y="65.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="403.466064453125" y="65.8">E</tspan></text>
+</svg></div></div>
+<p>Write <code>direction</code> at the top. PathwayAid decides where everything goes.</p>
+<p>This is the place to start. Most figures need nothing else.</p>
+<h3 id="partly-by-hand">Partly by hand</h3>
+<div class="example"><pre><code>direction LR
+A --&gt; B : E1 (in: ATP; out: ADP)
+B --&gt; C : E2 (up)
+B --&gt; D : E3
+C --&gt; E : E4</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="338.8" height="289.3" viewBox="0 0 308 263" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+
+<path d="M 153.5,146.0 L 153.5,206.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,142.966064453125,175.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="142.966064453125" y="179.8">E3</tspan></text></g>
+<path d="M 165.2,31.5 L 255.8,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="209.966064453125" y="46.3">E4</tspan></text>
+
+<path d="M 39.9,131.5 L 131.1,131.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="85.5311279296875" y="125.3">E1</tspan></text><path d="M 100.77,149.88 L 102.07,148.87 L 100.91,146.64 L 99.74,144.60 L 98.57,142.75 L 97.37,141.03 L 96.11,139.35 L 94.79,137.77 L 93.44,136.29 L 92.07,134.96 L 90.70,133.79 L 89.34,132.84 L 88.01,132.11 L 86.74,131.66 L 85.53,131.50 L 84.49,131.58 L 83.46,131.82 L 82.44,132.21 L 81.45,132.76 L 80.46,133.45 L 79.50,134.27 L 78.56,135.23 L 77.63,136.32 L 76.72,137.53 L 75.82,138.85 L 74.95,140.30 L 74.09,141.85 L 73.24,143.52 L 72.42,145.29 L 71.61,147.16 L 70.81,149.12 L 70.04,151.19 L 69.28,153.34 L 68.54,155.58 L 69.80,156.38 L 70.53,154.18 L 71.27,152.07 L 72.03,150.05 L 72.80,148.14 L 73.58,146.32 L 74.38,144.61 L 75.20,143.01 L 76.02,141.52 L 76.86,140.14 L 77.70,138.89 L 78.55,137.76 L 79.41,136.75 L 80.28,135.87 L 81.15,135.13 L 82.02,134.52 L 82.89,134.04 L 83.77,133.70 L 84.66,133.49 L 85.54,133.42 L 86.57,133.55 L 87.65,133.92 L 88.78,134.52 L 89.97,135.34 L 91.18,136.36 L 92.42,137.57 L 93.68,138.95 L 94.93,140.49 L 96.16,142.15 L 97.37,143.91 L 98.52,145.75 L 99.64,147.71 Z M 103.04,152.61 L 102.40,141.65 L 102.21,141.89 L 102.03,142.12 L 101.84,142.34 L 101.64,142.56 L 101.44,142.76 L 101.24,142.96 L 101.03,143.16 L 100.82,143.34 L 100.61,143.52 L 100.39,143.69 L 100.17,143.85 L 99.95,144.01 L 99.72,144.15 L 99.49,144.29 L 99.25,144.43 L 99.01,144.55 L 98.77,144.67 L 98.52,144.78 L 98.27,144.88 L 98.01,144.97 L 97.75,145.06 L 97.49,145.14 L 97.22,145.21 L 96.95,145.27 L 96.68,145.33 L 96.40,145.38 L 96.12,145.42 L 95.84,145.46 L 95.55,145.48 L 95.25,145.50 L 94.96,145.51 L 94.66,145.52 L 94.66,145.52 Z" style="fill:#939598;stroke:none" />
+<path d="M 153.5,117.0 L 153.5,57.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(-90,142.966064453125,87)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="142.966064453125" y="91.3">E2</tspan></text></g>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="35.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="135.8">B</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="235.8">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="278.466064453125" y="35.8">E</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="28.466064453125" y="135.8">A</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="64.2811279296875" y="166.1">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="106.7811279296875" y="166.1">ADP</tspan></text>
+</svg></div></div>
+<p>Keep <code>direction</code>. Add a way, like <code>(up)</code>, only to the arrows you care about. PathwayAid places the rest around them.</p>
+<h3 id="hand-built">Hand-built</h3>
+<div class="example"><pre><code>A --&gt; B : E1 (right: 150; in: ATP; out: ADP)
+B --&gt; C : E2 (up: 100)
+B --&gt; D : E3 (down: 100)
+C --&gt; E : E4 (right: 150)</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="358" height="263" viewBox="0 0 358 263" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 39.9,131.5 L 156.1,131.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="97.466064453125" y="146.3">E1</tspan></text><path d="M 116.54,112.75 L 118.10,113.76 L 116.71,115.99 L 115.31,118.03 L 113.91,119.87 L 112.46,121.61 L 110.92,123.31 L 109.32,124.94 L 107.67,126.47 L 105.99,127.86 L 104.31,129.07 L 102.65,130.08 L 101.03,130.85 L 99.49,131.33 L 98.03,131.50 L 96.78,131.42 L 95.55,131.18 L 94.33,130.79 L 93.13,130.24 L 91.95,129.55 L 90.80,128.73 L 89.66,127.77 L 88.55,126.68 L 87.45,125.47 L 86.38,124.15 L 85.33,122.70 L 84.30,121.15 L 83.28,119.48 L 82.29,117.71 L 81.32,115.84 L 80.37,113.88 L 79.44,111.81 L 78.53,109.66 L 77.64,107.42 L 79.15,106.62 L 80.02,108.82 L 80.91,110.93 L 81.82,112.95 L 82.75,114.86 L 83.70,116.68 L 84.66,118.39 L 85.63,119.99 L 86.62,121.48 L 87.62,122.86 L 88.63,124.11 L 89.66,125.24 L 90.69,126.25 L 91.73,127.13 L 92.77,127.87 L 93.82,128.48 L 94.87,128.96 L 95.92,129.30 L 96.98,129.51 L 98.05,129.58 L 99.28,129.44 L 100.59,129.05 L 101.97,128.42 L 103.42,127.56 L 104.90,126.49 L 106.42,125.22 L 107.96,123.79 L 109.49,122.21 L 110.99,120.52 L 112.45,118.73 L 113.84,116.88 L 115.19,114.91 Z M 119.04,110.39 L 117.56,121.27 L 117.39,121.02 L 117.23,120.77 L 117.05,120.54 L 116.88,120.31 L 116.69,120.09 L 116.51,119.87 L 116.32,119.66 L 116.12,119.46 L 115.92,119.27 L 115.72,119.08 L 115.51,118.90 L 115.30,118.73 L 115.08,118.57 L 114.86,118.41 L 114.64,118.26 L 114.41,118.12 L 114.17,117.98 L 113.93,117.85 L 113.69,117.73 L 113.44,117.62 L 113.19,117.51 L 112.94,117.41 L 112.68,117.32 L 112.41,117.24 L 112.14,117.16 L 111.87,117.09 L 111.59,117.03 L 111.31,116.97 L 111.02,116.92 L 110.73,116.88 L 110.44,116.85 L 110.14,116.82 L 110.14,116.82 Z" style="fill:#939598;stroke:none" />
+<path d="M 178.5,117.0 L 178.5,57.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(270,188.966064453125,87.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="188.966064453125" y="91.8">E2</tspan></text></g>
+<path d="M 178.5,146.0 L 178.5,206.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,167.966064453125,175.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="167.966064453125" y="179.8">E3</tspan></text></g>
+<path d="M 190.2,31.5 L 305.8,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="247.46606445312497" y="46.3">E4</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="28.466064453125" y="135.8">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="178.466064453125" y="135.8">B</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="73.5311279296875" y="103.5">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="122.5311279296875" y="103.5">ADP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="178.46606445312497" y="35.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="178.466064453125" y="235.8">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="328.466064453125" y="35.8">E</tspan></text>
+</svg></div></div>
+<p>Leave out <code>direction</code>. You say where everything goes, and how long each arrow is.</p>
+<h3 id="which-one-to-choose">Which one to choose</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A clear figure quickly</td>
+<td>Dynamic</td>
+</tr>
+<tr>
+<td>A few things moved</td>
+<td>Partly by hand</td>
+</tr>
+<tr>
+<td>To match a drawing exactly</td>
+<td>Hand-built</td>
+</tr>
+</tbody></table></div>
+<p>In the playground, the examples are grouped the same way: <strong>Dynamic</strong> and <strong>Hand-built</strong>.</p>
+<h2 id="change-only-some-parts">Change only some parts</h2>
+<p>Keep the <code>direction</code> line for everything in this part.</p>
+<h3 id="arrange-one-compartment">Arrange one compartment</h3>
+<div class="example"><pre><code>direction LR
+compartment ER
+  A --&gt; B : E1 (down)
+  B --&gt; C : E2 (right)
+end
+compartment Golgi
+  D --&gt; E : E3
+  E --&gt; F : E4
+  E --&gt; G : E5
+end
+C -.-&gt; D</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="517.0" height="433.4" viewBox="0 0 470 394" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<g><rect x="24" y="24" width="201" height="149.5" rx="40" ry="40" style="fill:url(#pt-compartment-fill);stroke:#808285;stroke-width:1;stroke-dasharray:3,2" /><text style="font-size:15px;fill:#496e6e;text-anchor:end;font-style:italic"><tspan x="207" y="52.0">ER</tspan></text></g>
+<g><rect x="133" y="198.2873015219859" width="312.291015625" height="171.7126984780141" rx="40" ry="40" style="fill:url(#pt-compartment-fill);stroke:#808285;stroke-width:1;stroke-dasharray:3,2" /><text style="font-size:15px;fill:#496e6e;text-anchor:start;font-style:italic"><tspan x="189" y="226.3">Golgi</tspan></text></g>
+<path d="M 54.0,58.0 L 54.0,118.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,43.5,87.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="43.5" y="91.8">E1</tspan></text></g>
+<path d="M 65.3,143.5 L 156.3,143.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="110.5" y="158.3">E2</tspan></text>
+
+<path d="M 190.7,250.5 L 281.4,250.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="235.5" y="265.3">E3</tspan></text>
+<path d="M 304.0,265.0 L 304.0,325.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,293.5,294.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="293.5" y="298.8">E5</tspan></text></g>
+<path d="M 315.6,250.5 L 406.7,250.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="360.5" y="265.3">E4</tspan></text>
+<path d="M 179.0,158.0 L 179.0,225.0" style="fill:none;stroke:#63908f;stroke-width:1.5;stroke-dasharray:3,3" marker-end="url(#pt-arrow-63908f)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="182" y="195.3"></tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="54" y="47.8">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="54.00000000000001" y="147.8">B</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="179" y="147.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="179" y="254.8">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="304" y="254.8">E</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="304" y="354.8">G</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="429" y="254.8">F</tspan></text>
+</svg></div></div>
+<p>The arrows in the ER have a way, so you arranged it. The Golgi has none, so PathwayAid did.</p>
+<h3 id="arrange-it-with-a-grid">Arrange it with a grid</h3>
+<div class="example"><pre><code>direction LR
+compartment ER
+  grid (column-gap: 150; row-gap: 100)
+    A  B  C
+    D  .  E
+  end
+  A --&gt; B : E1
+  B --&gt; C : E2
+  C --&gt; E : E3
+  B --&gt; D : E4
+end
+compartment Golgi
+  F --&gt; G : E5
+  G --&gt; H : E6
+  G --&gt; I : E7
+end
+E -.-&gt; F</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="695.2" height="469.7" viewBox="0 0 632 427" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<g><rect x="24" y="24" width="362.6953125" height="181.88405403866528" rx="40" ry="40" style="fill:url(#pt-compartment-fill);stroke:#808285;stroke-width:1;stroke-dasharray:3,2" /><text style="font-size:15px;fill:#496e6e;text-anchor:start;font-style:italic"><tspan x="42" y="52.0">ER</tspan></text></g>
+<g><rect x="294.6953125" y="230.6713555606512" width="312.900390625" height="171.7126984780141" rx="40" ry="40" style="fill:url(#pt-compartment-fill);stroke:#808285;stroke-width:1;stroke-dasharray:3,2" /><text style="font-size:15px;fill:#496e6e;text-anchor:start;font-style:italic"><tspan x="350.6953125" y="258.7">Golgi</tspan></text></g>
+
+<path d="M 52.2,75.9 L 168.4,75.9" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="109.6953125" y="90.7">E1</tspan></text>
+<path d="M 202.0,75.9 L 317.9,75.9" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="259.6953125" y="90.7">E2</tspan></text>
+<path d="M 340.7,90.4 L 340.7,150.4" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,330.1953125,119.88405403866528)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="330.1953125" y="124.2">E3</tspan></text></g>
+
+<path d="M 352.0,282.9 L 442.6,282.9" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="397.1953125" y="297.7">E5</tspan></text>
+<path d="M 465.7,297.4 L 465.7,357.4" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,455.1953125,326.8840540386653)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="455.1953125" y="331.2">E7</tspan></text></g>
+<path d="M 477.8,282.9 L 567.8,282.9" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="522.1953125" y="297.7">E6</tspan></text>
+<path d="M 190.7,90.4 L 190.7,175.9 L 63.4,175.9" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="127.04296875" y="190.7">E4</tspan></text>
+<path d="M 340.7,190.4 L 340.7,257.4" style="fill:none;stroke:#63908f;stroke-width:1.5;stroke-dasharray:3,3" marker-end="url(#pt-arrow-63908f)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="343.6953125" y="227.7"></tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="40.6953125" y="80.2">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="40.69531250000001" y="180.2">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="190.6953125" y="80.2">B</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="340.6953125" y="80.2">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="340.6953125" y="180.2">E</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="340.6953125" y="287.2">F</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="465.6953125" y="287.2">G</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="465.6953125" y="387.2">I</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="590.6953125" y="287.2">H</tspan></text>
+</svg></div></div>
+<p>Every molecule in the <code>grid</code> keeps its row and column. PathwayAid places the rest around them.</p>
+<p>A space can be wider than you wrote, when a name needs the room. It is narrower only if a <code>column-gap</code> or <code>row-gap</code> line says so.</p>
+<h3 id="put-only-some-molecules-in-a-grid">Put only some molecules in a grid</h3>
+<div class="example"><pre><code>direction LR
+grid (column-gap: auto; row-gap: auto)
+  A  B  C
+  .  .  D
+end
+A --&gt; B : E1
+B --&gt; C : E2
+B --&gt; D : E3
+C --&gt; E : E4</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="476.3" height="179.3" viewBox="0 0 433 163" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 39.9,31.5 L 131.1,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="84.966064453125" y="46.3">E1</tspan></text>
+<path d="M 164.8,31.5 L 255.7,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="209.966064453125" y="46.3">E2</tspan></text>
+
+<path d="M 290.2,31.5 L 380.8,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="334.966064453125" y="46.3">E4</tspan></text>
+<path d="M 153.5,46.0 L 153.5,131.5 L 255.8,131.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="204.618408203125" y="125.3">E3</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="28.466064453125" y="35.8">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="35.8">B</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="278.466064453125" y="35.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="278.466064453125" y="135.8">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="403.466064453125" y="35.8">E</tspan></text>
+</svg></div></div>
+<p>E isn&#39;t in the grid, so PathwayAid chose its place.</p>
+<p>With <code>auto</code>, PathwayAid chooses the spacing too.</p>
+<h3 id="move-a-name">Move a name</h3>
+<div class="example"><pre><code>direction LR
+compartment Plastid (label at: bottom)
+  A --&gt; B : E1 (label: flip)
+  B --&gt; C : E2
+end</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="365.2" height="145.2" viewBox="0 0 332 132" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<g><rect x="24" y="24" width="283.214111328125" height="84" rx="40" ry="40" style="fill:url(#pt-compartment-fill);stroke:#808285;stroke-width:1;stroke-dasharray:3,2" /><text style="font-size:15px;fill:#496e6e;text-anchor:start;font-style:italic"><tspan x="42" y="90.0">Plastid</tspan></text></g>
+<path d="M 51.9,54.0 L 143.1,54.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="96.966064453125" y="47.8">E1</tspan></text>
+<path d="M 176.8,54.0 L 267.7,54.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="221.966064453125" y="68.8">E2</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="40.466064453125" y="58.3">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="165.466064453125" y="58.3">B</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="290.466064453125" y="58.3">C</tspan></text>
+</svg></div></div>
+<p><code>label: flip</code> moves the enzyme&#39;s name. <code>label at</code> moves the compartment&#39;s.</p>
+<h3 id="change-the-spacing">Change the spacing</h3>
+<div class="example"><pre><code>direction LR
+column-gap: 125 220 auto
+A --&gt; B : E1
+B --&gt; C : E2
+C --&gt; D : E3</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="580.8" height="72.6" viewBox="0 0 528 66" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 39.9,31.5 L 131.1,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="84.966064453125" y="46.3">E1</tspan></text>
+<path d="M 164.8,31.5 L 350.7,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="257.466064453125" y="46.3">E2</tspan></text>
+<path d="M 385.2,31.5 L 475.8,31.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="429.966064453125" y="46.3">E3</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="28.466064453125" y="35.8">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="35.8">B</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="373.466064453125" y="35.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="498.466064453125" y="35.8">D</tspan></text>
+</svg></div></div>
+<p>One number for each space, from left to right. <code>auto</code> leaves it to PathwayAid. <code>row-gap</code> does the same from top to bottom.</p>
+<h3 id="what-you-can-set">What you can set</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>You choose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(up)</code>, <code>(down)</code>, <code>(left)</code>, <code>(right)</code></td>
+<td>Where an arrow goes</td>
+</tr>
+<tr>
+<td><code>(up; right; down)</code></td>
+<td>A route with three ways</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>The row and column of each molecule in it</td>
+</tr>
+<tr>
+<td><code>label: flip</code></td>
+<td>The side an enzyme&#39;s name is on</td>
+</tr>
+<tr>
+<td><code>cofactor shift: 15</code></td>
+<td>Where cofactors sit on the arrow</td>
+</tr>
+<tr>
+<td><code>label at: bottom</code></td>
+<td>Where a compartment&#39;s name is</td>
+</tr>
+<tr>
+<td><code>column-gap</code>, <code>row-gap</code></td>
+<td>The spacing</td>
+</tr>
+<tr>
+<td><code>containers</code></td>
+<td>Where each compartment goes</td>
+</tr>
+</tbody></table></div>
+<h3 id="what-needs-a-hand-built-figure">What needs a hand-built figure</h3>
+<p>With <code>direction</code>, PathwayAid doesn&#39;t follow these exactly:</p>
+<ul>
+<li>A length, like <code>(right: 220)</code>. Only the way is used.</li>
+<li>A corner with two ways, like <code>(down; right)</code>, unless both molecules are in a <code>grid</code>.</li>
+</ul>
+<p>To use them, take over the figure. The next part shows how.</p>
+<h2 id="take-over-a-dynamic-figure">Take over a dynamic figure</h2>
+<p>You don&#39;t have to start again by hand. PathwayAid can give you the text of the figure it drew, with every place written in it.</p>
+<h3 id="see-the-values">See the values</h3>
+<p>In the playground, look under the drawing for <strong>Values used</strong>. On the command line (<a href="start.html#in-progress">in progress</a>), run <code>pathwayaid values fig.pway</code>.</p>
+<p>For the first figure on this page, it says:</p>
+<pre><code># column-gap: 125 125 125
+# row-gap: 100
+# ...
+# grid (column-gap: auto; row-gap: auto)
+#   A  B  C  E
+#   .  D  .  .
+# end
+#
+# A --&gt; B : E1 (in: ATP; out: ADP; gap: 21)
+# B --&gt; D : E3
+# B --&gt; C : E2
+# C --&gt; E : E4
+</code></pre>
+<p>The <code>grid</code> shows where each molecule is. The lines start with <code>#</code>, so they don&#39;t change the drawing.</p>
+<h3 id="keep-one-value">Keep one value</h3>
+<p>Copy <code>column-gap</code> or <code>row-gap</code> into your own text, without the <code>#</code>, and change a number. Keep your <code>direction</code> line.</p>
+<p>For an arrow, copy only the option, such as <code>gap: 21</code>, into the line you already have. A whole arrow line would draw a second arrow.</p>
+<p>You can copy the <code>grid</code> too, and move a molecule in it. Paste it at the end of your text. Leave out any name you didn&#39;t write, such as <code>A_fork</code>.</p>
+<h3 id="take-over-everything">Take over everything</h3>
+<ol>
+<li>Press <strong>Copy</strong> beside <strong>Values used</strong>.</li>
+<li>Delete your text, and paste the values in its place.</li>
+<li>Select it all, and press Ctrl+/ (⌘/ on a Mac). This removes the <code>#</code> marks.</li>
+</ol>
+<p>The drawing stays the same. There is no <code>direction</code> line now, so it is hand-built, and every place is yours to change.</p>
+<p>Keep a copy of your first text. It is shorter, and you may want it again.</p>
+<h3 id="move-something">Move something</h3>
+<div class="example"><pre><code>column-gap: 125 125
+row-gap: 100
+grid (column-gap: auto; row-gap: auto)
+  A  B  C
+  .  D  E
+end
+A --&gt; B : E1 (in: ATP; out: ADP; gap: 21)
+B --&gt; D : E3
+B --&gt; C : E2
+C --&gt; E : E4</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="338.8" height="212.3" viewBox="0 0 308 193" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 39.9,61.5 L 131.1,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="84.966064453125" y="76.3">E1</tspan></text><path d="M 100.77,43.12 L 102.07,44.13 L 100.91,46.36 L 99.74,48.40 L 98.57,50.25 L 97.37,51.97 L 96.11,53.65 L 94.79,55.23 L 93.44,56.71 L 92.07,58.04 L 90.70,59.21 L 89.34,60.16 L 88.01,60.89 L 86.74,61.34 L 85.53,61.50 L 84.49,61.42 L 83.46,61.18 L 82.44,60.79 L 81.45,60.24 L 80.46,59.55 L 79.50,58.73 L 78.56,57.77 L 77.63,56.68 L 76.72,55.47 L 75.82,54.15 L 74.95,52.70 L 74.09,51.15 L 73.24,49.48 L 72.42,47.71 L 71.61,45.84 L 70.81,43.88 L 70.04,41.81 L 69.28,39.66 L 68.54,37.42 L 69.80,36.62 L 70.53,38.82 L 71.27,40.93 L 72.03,42.95 L 72.80,44.86 L 73.58,46.68 L 74.38,48.39 L 75.20,49.99 L 76.02,51.48 L 76.86,52.86 L 77.70,54.11 L 78.55,55.24 L 79.41,56.25 L 80.28,57.13 L 81.15,57.87 L 82.02,58.48 L 82.89,58.96 L 83.77,59.30 L 84.66,59.51 L 85.54,59.58 L 86.57,59.45 L 87.65,59.08 L 88.78,58.48 L 89.97,57.66 L 91.18,56.64 L 92.42,55.43 L 93.68,54.05 L 94.93,52.51 L 96.16,50.85 L 97.37,49.09 L 98.52,47.25 L 99.64,45.29 Z M 103.04,40.39 L 102.40,51.35 L 102.21,51.11 L 102.03,50.88 L 101.84,50.66 L 101.64,50.44 L 101.44,50.24 L 101.24,50.04 L 101.03,49.84 L 100.82,49.66 L 100.61,49.48 L 100.39,49.31 L 100.17,49.15 L 99.95,48.99 L 99.72,48.85 L 99.49,48.71 L 99.25,48.57 L 99.01,48.45 L 98.77,48.33 L 98.52,48.22 L 98.27,48.12 L 98.01,48.03 L 97.75,47.94 L 97.49,47.86 L 97.22,47.79 L 96.95,47.73 L 96.68,47.67 L 96.40,47.62 L 96.12,47.58 L 95.84,47.54 L 95.55,47.52 L 95.25,47.50 L 94.96,47.49 L 94.66,47.48 L 94.66,47.48 Z" style="fill:#939598;stroke:none" />
+<path d="M 153.5,76.0 L 153.5,136.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,142.966064453125,105.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="142.966064453125" y="109.8">E3</tspan></text></g>
+<path d="M 164.8,61.5 L 255.7,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="209.966064453125" y="76.3">E2</tspan></text>
+<path d="M 278.5,76.0 L 278.5,136.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,267.966064453125,105.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="267.966064453125" y="109.8">E4</tspan></text></g>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="28.466064453125" y="65.8">A</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="65.8">B</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="64.2811279296875" y="33.5">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="106.7811279296875" y="33.5">ADP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="153.466064453125" y="165.8">D</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="278.466064453125" y="65.8">C</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="278.466064453125" y="165.8">E</tspan></text>
+</svg></div></div>
+<p>Here E moved from the end of the first row to the place under C. Its arrow follows.</p>
+<p>There are now three columns, so <code>column-gap</code> has two numbers.</p>
+<h3 id="add-something">Add something</h3>
+<p>New lines work as in any hand-built figure. Put the new molecule in the grid, or write its way: <code>E --&gt; F : E5 (right: 125)</code>.</p>
+<p>For all the ways to place things, see <a href="syntax.html#place-things-yourself">Place things yourself</a>.</p>
+<h2 id="split-a-large-figure">Split a large figure</h2>
+<p>A long pathway in one figure has small text. You can cut it into parts, each a figure of its own.</p>
+<h3 id="the-whole-figure">The whole figure</h3>
+<div class="example"><pre><code>direction LR
+Glucose --&gt; G6P : HK (in: ATP; out: ADP)
+G6P --&gt; F6P : PGI
+F6P --&gt; FBP : PFK (in: ATP; out: ADP)
+FBP --&gt; GAP : ALDO
+GAP --&gt; BPG : GAPDH (in: NAD⁺; out: NADH)
+BPG --&gt; 3PG : PGK (in: ADP; out: ATP)
+3PG --&gt; PEP : ENO
+PEP --&gt; Pyruvate : PK (in: ADP; out: ATP)</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="789.8" height="630.3" viewBox="0 0 718 573" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 78.7,61.5 L 164.6,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="121.6741943359375" y="76.3">HK</tspan></text><path d="M 140.10,42.78 L 141.64,43.79 L 140.26,46.02 L 138.88,48.06 L 137.50,49.90 L 136.07,51.64 L 134.56,53.34 L 132.98,54.96 L 131.35,56.49 L 129.70,57.87 L 128.04,59.08 L 126.41,60.09 L 124.81,60.85 L 123.29,61.33 L 121.85,61.50 L 120.62,61.42 L 119.40,61.18 L 118.20,60.79 L 117.01,60.24 L 115.85,59.55 L 114.71,58.73 L 113.59,57.77 L 112.49,56.68 L 111.42,55.47 L 110.36,54.15 L 109.32,52.70 L 108.30,51.15 L 107.30,49.48 L 106.32,47.71 L 105.36,45.84 L 104.42,43.88 L 103.51,41.81 L 102.61,39.66 L 101.73,37.42 L 103.23,36.62 L 104.08,38.82 L 104.96,40.93 L 105.86,42.95 L 106.78,44.86 L 107.71,46.68 L 108.65,48.39 L 109.62,49.99 L 110.59,51.48 L 111.58,52.86 L 112.58,54.11 L 113.59,55.24 L 114.61,56.25 L 115.63,57.13 L 116.66,57.87 L 117.69,58.48 L 118.73,58.96 L 119.77,59.30 L 120.81,59.51 L 121.87,59.58 L 123.08,59.44 L 124.38,59.05 L 125.74,58.42 L 127.16,57.57 L 128.63,56.50 L 130.12,55.24 L 131.64,53.81 L 133.14,52.24 L 134.62,50.54 L 136.06,48.76 L 137.43,46.91 L 138.76,44.94 Z M 142.58,40.39 L 141.16,51.28 L 141.00,51.03 L 140.83,50.78 L 140.65,50.55 L 140.47,50.32 L 140.29,50.10 L 140.10,49.88 L 139.91,49.68 L 139.72,49.48 L 139.51,49.29 L 139.31,49.10 L 139.10,48.92 L 138.89,48.75 L 138.67,48.59 L 138.45,48.43 L 138.22,48.29 L 137.99,48.14 L 137.76,48.01 L 137.52,47.88 L 137.27,47.76 L 137.03,47.65 L 136.77,47.55 L 136.52,47.45 L 136.26,47.36 L 135.99,47.28 L 135.72,47.20 L 135.45,47.13 L 135.17,47.07 L 134.89,47.02 L 134.60,46.97 L 134.31,46.93 L 134.02,46.90 L 133.72,46.87 L 133.72,46.87 Z" style="fill:#939598;stroke:none" />
+<path d="M 216.1,61.5 L 313.7,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="264.894287109375" y="76.3">PGI</tspan></text>
+<path d="M 363.0,61.5 L 461.0,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="411.8515625" y="76.3">PFK</tspan></text><path d="M 430.24,42.78 L 431.78,43.79 L 430.40,46.02 L 429.02,48.06 L 427.64,49.90 L 426.21,51.64 L 424.70,53.34 L 423.12,54.96 L 421.49,56.49 L 419.84,57.87 L 418.18,59.08 L 416.55,60.09 L 414.95,60.85 L 413.43,61.33 L 411.99,61.50 L 410.76,61.42 L 409.54,61.18 L 408.34,60.79 L 407.15,60.24 L 405.99,59.55 L 404.85,58.73 L 403.73,57.77 L 402.63,56.68 L 401.55,55.47 L 400.50,54.15 L 399.46,52.70 L 398.44,51.15 L 397.44,49.48 L 396.46,47.71 L 395.50,45.84 L 394.56,43.88 L 393.65,41.81 L 392.75,39.66 L 391.87,37.42 L 393.36,36.62 L 394.22,38.82 L 395.10,40.93 L 396.00,42.95 L 396.92,44.86 L 397.85,46.68 L 398.79,48.39 L 399.76,49.99 L 400.73,51.48 L 401.72,52.86 L 402.72,54.11 L 403.73,55.24 L 404.75,56.25 L 405.77,57.13 L 406.80,57.87 L 407.83,58.48 L 408.87,58.96 L 409.91,59.30 L 410.95,59.51 L 412.01,59.58 L 413.22,59.44 L 414.52,59.05 L 415.88,58.42 L 417.30,57.57 L 418.77,56.50 L 420.26,55.24 L 421.77,53.81 L 423.28,52.24 L 424.76,50.54 L 426.20,48.76 L 427.57,46.91 L 428.90,44.94 Z M 432.72,40.39 L 431.30,51.28 L 431.14,51.03 L 430.97,50.78 L 430.79,50.55 L 430.61,50.32 L 430.43,50.10 L 430.24,49.88 L 430.05,49.68 L 429.85,49.48 L 429.65,49.29 L 429.45,49.10 L 429.24,48.92 L 429.03,48.75 L 428.81,48.59 L 428.59,48.43 L 428.36,48.29 L 428.13,48.14 L 427.90,48.01 L 427.66,47.88 L 427.41,47.76 L 427.17,47.65 L 426.91,47.55 L 426.66,47.45 L 426.40,47.36 L 426.13,47.28 L 425.86,47.20 L 425.59,47.13 L 425.31,47.07 L 425.03,47.02 L 424.74,46.97 L 424.45,46.93 L 424.16,46.90 L 423.86,46.87 L 423.86,46.87 Z" style="fill:#939598;stroke:none" />
+<path d="M 511.7,61.5 L 607.9,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="559.8515625" y="76.3">ALDO</tspan></text>
+<path d="M 639.9,76.0 L 639.9,156.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,629.3515625,115.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="629.3515625" y="119.8">GAPDH</tspan></text></g><path d="M 658.16,130.60 L 657.15,131.84 L 654.92,130.73 L 652.88,129.61 L 651.03,128.49 L 649.31,127.34 L 647.64,126.12 L 646.06,124.86 L 644.59,123.57 L 643.27,122.26 L 642.12,120.95 L 641.17,119.65 L 640.46,118.38 L 640.01,117.16 L 639.85,116.00 L 639.93,115.00 L 640.17,114.01 L 640.56,113.04 L 641.11,112.08 L 641.80,111.14 L 642.62,110.21 L 643.58,109.30 L 644.67,108.41 L 645.88,107.54 L 647.21,106.68 L 648.65,105.84 L 650.20,105.01 L 651.87,104.20 L 653.64,103.41 L 655.51,102.63 L 657.47,101.87 L 659.54,101.13 L 661.69,100.40 L 663.93,99.69 L 664.73,100.90 L 662.53,101.59 L 660.42,102.31 L 658.41,103.03 L 656.49,103.78 L 654.67,104.53 L 652.96,105.30 L 651.36,106.08 L 649.87,106.87 L 648.49,107.67 L 647.24,108.48 L 646.11,109.30 L 645.10,110.13 L 644.22,110.96 L 643.48,111.79 L 642.87,112.63 L 642.39,113.47 L 642.05,114.31 L 641.84,115.16 L 641.77,116.01 L 641.90,116.99 L 642.27,118.03 L 642.86,119.12 L 643.67,120.25 L 644.68,121.41 L 645.89,122.60 L 647.26,123.80 L 648.78,125.00 L 650.43,126.18 L 652.19,127.33 L 654.03,128.43 L 655.99,129.51 Z M 660.96,132.81 L 649.99,132.34 L 650.23,132.15 L 650.45,131.96 L 650.67,131.77 L 650.89,131.57 L 651.09,131.37 L 651.29,131.16 L 651.48,130.96 L 651.66,130.74 L 651.83,130.53 L 652.00,130.31 L 652.16,130.08 L 652.31,129.85 L 652.45,129.62 L 652.59,129.39 L 652.72,129.15 L 652.84,128.91 L 652.95,128.66 L 653.06,128.41 L 653.15,128.16 L 653.24,127.90 L 653.33,127.64 L 653.40,127.38 L 653.47,127.11 L 653.53,126.84 L 653.58,126.57 L 653.63,126.29 L 653.66,126.01 L 653.69,125.72 L 653.71,125.43 L 653.73,125.14 L 653.73,124.84 L 653.73,124.54 L 653.73,124.54 Z" style="fill:#939598;stroke:none" />
+<path d="M 639.9,196.0 L 639.9,276.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,629.3515625,235.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="629.3515625" y="239.8">PGK</tspan></text></g><path d="M 658.16,250.60 L 657.15,251.84 L 654.92,250.73 L 652.88,249.61 L 651.03,248.49 L 649.31,247.34 L 647.64,246.12 L 646.06,244.86 L 644.59,243.57 L 643.27,242.26 L 642.12,240.95 L 641.17,239.65 L 640.46,238.38 L 640.01,237.16 L 639.85,236.00 L 639.93,235.00 L 640.17,234.01 L 640.56,233.04 L 641.11,232.08 L 641.80,231.14 L 642.62,230.21 L 643.58,229.30 L 644.67,228.41 L 645.88,227.54 L 647.21,226.68 L 648.65,225.84 L 650.20,225.01 L 651.87,224.20 L 653.64,223.41 L 655.51,222.63 L 657.47,221.87 L 659.54,221.13 L 661.69,220.40 L 663.93,219.69 L 664.73,220.90 L 662.53,221.59 L 660.42,222.31 L 658.41,223.03 L 656.49,223.78 L 654.67,224.53 L 652.96,225.30 L 651.36,226.08 L 649.87,226.87 L 648.49,227.67 L 647.24,228.48 L 646.11,229.30 L 645.10,230.13 L 644.22,230.96 L 643.48,231.79 L 642.87,232.63 L 642.39,233.47 L 642.05,234.31 L 641.84,235.16 L 641.77,236.01 L 641.90,236.99 L 642.27,238.03 L 642.86,239.12 L 643.67,240.25 L 644.68,241.41 L 645.89,242.60 L 647.26,243.80 L 648.78,245.00 L 650.43,246.18 L 652.19,247.33 L 654.03,248.43 L 655.99,249.51 Z M 660.96,252.81 L 649.99,252.34 L 650.23,252.15 L 650.45,251.96 L 650.67,251.77 L 650.89,251.57 L 651.09,251.37 L 651.29,251.16 L 651.48,250.96 L 651.66,250.74 L 651.83,250.53 L 652.00,250.31 L 652.16,250.08 L 652.31,249.85 L 652.45,249.62 L 652.59,249.39 L 652.72,249.15 L 652.84,248.91 L 652.95,248.66 L 653.06,248.41 L 653.15,248.16 L 653.24,247.90 L 653.33,247.64 L 653.40,247.38 L 653.47,247.11 L 653.53,246.84 L 653.58,246.57 L 653.63,246.29 L 653.66,246.01 L 653.69,245.72 L 653.71,245.43 L 653.73,245.14 L 653.73,244.84 L 653.73,244.54 L 653.73,244.54 Z" style="fill:#939598;stroke:none" />
+<path d="M 639.9,316.0 L 639.9,396.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,629.3515625,355.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="629.3515625" y="359.8">ENO</tspan></text></g>
+<path d="M 639.9,436.0 L 639.9,516.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,629.3515625,475.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="629.3515625" y="479.8">PK</tspan></text></g><path d="M 658.16,490.60 L 657.15,491.84 L 654.92,490.73 L 652.88,489.61 L 651.03,488.49 L 649.31,487.34 L 647.64,486.12 L 646.06,484.86 L 644.59,483.57 L 643.27,482.26 L 642.12,480.95 L 641.17,479.65 L 640.46,478.38 L 640.01,477.16 L 639.85,476.00 L 639.93,475.00 L 640.17,474.01 L 640.56,473.04 L 641.11,472.08 L 641.80,471.14 L 642.62,470.21 L 643.58,469.30 L 644.67,468.41 L 645.88,467.54 L 647.21,466.68 L 648.65,465.84 L 650.20,465.01 L 651.87,464.20 L 653.64,463.41 L 655.51,462.63 L 657.47,461.87 L 659.54,461.13 L 661.69,460.40 L 663.93,459.69 L 664.73,460.90 L 662.53,461.59 L 660.42,462.31 L 658.41,463.03 L 656.49,463.78 L 654.67,464.53 L 652.96,465.30 L 651.36,466.08 L 649.87,466.87 L 648.49,467.67 L 647.24,468.48 L 646.11,469.30 L 645.10,470.13 L 644.22,470.96 L 643.48,471.79 L 642.87,472.63 L 642.39,473.47 L 642.05,474.31 L 641.84,475.16 L 641.77,476.01 L 641.90,476.99 L 642.27,478.03 L 642.86,479.12 L 643.67,480.25 L 644.68,481.41 L 645.89,482.60 L 647.26,483.80 L 648.78,485.00 L 650.43,486.18 L 652.19,487.33 L 654.03,488.43 L 655.99,489.51 Z M 660.96,492.81 L 649.99,492.34 L 650.23,492.15 L 650.45,491.96 L 650.67,491.77 L 650.89,491.57 L 651.09,491.37 L 651.29,491.16 L 651.48,490.96 L 651.66,490.74 L 651.83,490.53 L 652.00,490.31 L 652.16,490.08 L 652.31,489.85 L 652.45,489.62 L 652.59,489.39 L 652.72,489.15 L 652.84,488.91 L 652.95,488.66 L 653.06,488.41 L 653.15,488.16 L 653.24,487.90 L 653.33,487.64 L 653.40,487.38 L 653.47,487.11 L 653.53,486.84 L 653.58,486.57 L 653.63,486.29 L 653.66,486.01 L 653.69,485.72 L 653.71,485.43 L 653.73,485.14 L 653.73,484.84 L 653.73,484.54 L 653.73,484.54 Z" style="fill:#939598;stroke:none" />
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="47.8515625" y="65.8">Glucose</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="195.8515625" y="65.8">G6P</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="343.8515625" y="65.8">F6P</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="491.8515625" y="65.8">FBP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="639.8515625" y="65.8">GAP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="97.61156249999999" y="33.5">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="146.0915625" y="33.5">ADP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="387.7513330078125" y="33.5">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="436.2313330078125" y="33.5">ADP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="639.8515625" y="185.8">BPG</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="639.8515625" y="305.8">3PG</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="639.8515625" y="425.8">PEP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="639.8515625" y="545.8">Pyruvate</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="677.6015625" y="98.7">NAD<tspan style="font-size:70%;baseline-shift:super">+</tspan></tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="679.1015625" y="139.9">NADH</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="675.6015625" y="218.7">ADP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="674.6015625" y="259.9">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="675.6015625" y="458.7">ADP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="674.6015625" y="499.9">ATP</tspan></text>
+</svg></div></div>
+<h3 id="split-it">Split it</h3>
+<p>In the playground, choose the number of <strong>Parts</strong>, and press <strong>Split into parts</strong>. The parts appear below the drawing.</p>
+<p>On the command line (<a href="start.html#in-progress">in progress</a>), run <code>pathwayaid split fig.pway --parts 2</code>. It writes <code>fig.part1.pway</code> and <code>fig.part2.pway</code>. Your own file doesn&#39;t change.</p>
+<p>Without a number, only a figure with more than 20 reactions is cut.</p>
+<h3 id="part-1">Part 1</h3>
+<div class="example"><pre><code>Glucose[Glucose] (shape: none)
+G6P[G6P] (shape: none)
+F6P[F6P] (shape: none)
+FBP[FBP] (shape: none)
+GAP[GAP] (shape: none)
+
+grid (column-gap: auto; row-gap: auto)
+  Glucose  G6P      .
+  .        F6P      FBP
+  .        .        GAP
+end
+
+Glucose --&gt; G6P : HK (in: ATP; out: ADP)
+G6P --&gt; F6P : PGI
+F6P --&gt; FBP : PFK (in: ATP; out: ADP)
+FBP --&gt; GAP : ALDO
+GAP --&gt; dot (left; color: #58595b)</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="420.2" height="322.3" viewBox="0 0 382 293" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 78.7,61.5 L 164.6,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="121.6741943359375" y="76.3">HK</tspan></text><path d="M 140.10,42.78 L 141.64,43.79 L 140.26,46.02 L 138.88,48.06 L 137.50,49.90 L 136.07,51.64 L 134.56,53.34 L 132.98,54.96 L 131.35,56.49 L 129.70,57.87 L 128.04,59.08 L 126.41,60.09 L 124.81,60.85 L 123.29,61.33 L 121.85,61.50 L 120.62,61.42 L 119.40,61.18 L 118.20,60.79 L 117.01,60.24 L 115.85,59.55 L 114.71,58.73 L 113.59,57.77 L 112.49,56.68 L 111.42,55.47 L 110.36,54.15 L 109.32,52.70 L 108.30,51.15 L 107.30,49.48 L 106.32,47.71 L 105.36,45.84 L 104.42,43.88 L 103.51,41.81 L 102.61,39.66 L 101.73,37.42 L 103.23,36.62 L 104.08,38.82 L 104.96,40.93 L 105.86,42.95 L 106.78,44.86 L 107.71,46.68 L 108.65,48.39 L 109.62,49.99 L 110.59,51.48 L 111.58,52.86 L 112.58,54.11 L 113.59,55.24 L 114.61,56.25 L 115.63,57.13 L 116.66,57.87 L 117.69,58.48 L 118.73,58.96 L 119.77,59.30 L 120.81,59.51 L 121.87,59.58 L 123.08,59.44 L 124.38,59.05 L 125.74,58.42 L 127.16,57.57 L 128.63,56.50 L 130.12,55.24 L 131.64,53.81 L 133.14,52.24 L 134.62,50.54 L 136.06,48.76 L 137.43,46.91 L 138.76,44.94 Z M 142.58,40.39 L 141.16,51.28 L 141.00,51.03 L 140.83,50.78 L 140.65,50.55 L 140.47,50.32 L 140.29,50.10 L 140.10,49.88 L 139.91,49.68 L 139.72,49.48 L 139.51,49.29 L 139.31,49.10 L 139.10,48.92 L 138.89,48.75 L 138.67,48.59 L 138.45,48.43 L 138.22,48.29 L 137.99,48.14 L 137.76,48.01 L 137.52,47.88 L 137.27,47.76 L 137.03,47.65 L 136.77,47.55 L 136.52,47.45 L 136.26,47.36 L 135.99,47.28 L 135.72,47.20 L 135.45,47.13 L 135.17,47.07 L 134.89,47.02 L 134.60,46.97 L 134.31,46.93 L 134.02,46.90 L 133.72,46.87 L 133.72,46.87 Z" style="fill:#939598;stroke:none" />
+<path d="M 195.9,76.0 L 195.9,136.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,185.3515625,105.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="185.3515625" y="109.8">PGI</tspan></text></g>
+<path d="M 215.0,161.5 L 313.0,161.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="263.8515625" y="176.3">PFK</tspan></text><path d="M 282.24,142.78 L 283.78,143.79 L 282.40,146.02 L 281.02,148.06 L 279.64,149.90 L 278.21,151.64 L 276.70,153.34 L 275.12,154.96 L 273.49,156.49 L 271.84,157.87 L 270.18,159.08 L 268.55,160.09 L 266.95,160.85 L 265.43,161.33 L 263.99,161.50 L 262.76,161.42 L 261.54,161.18 L 260.34,160.79 L 259.15,160.24 L 257.99,159.55 L 256.85,158.73 L 255.73,157.77 L 254.63,156.68 L 253.55,155.47 L 252.50,154.15 L 251.46,152.70 L 250.44,151.15 L 249.44,149.48 L 248.46,147.71 L 247.50,145.84 L 246.56,143.88 L 245.65,141.81 L 244.75,139.66 L 243.87,137.42 L 245.36,136.62 L 246.22,138.82 L 247.10,140.93 L 248.00,142.95 L 248.92,144.86 L 249.85,146.68 L 250.79,148.39 L 251.76,149.99 L 252.73,151.48 L 253.72,152.86 L 254.72,154.11 L 255.73,155.24 L 256.75,156.25 L 257.77,157.13 L 258.80,157.87 L 259.83,158.48 L 260.87,158.96 L 261.91,159.30 L 262.95,159.51 L 264.01,159.58 L 265.22,159.44 L 266.52,159.05 L 267.88,158.42 L 269.30,157.57 L 270.77,156.50 L 272.26,155.24 L 273.77,153.81 L 275.28,152.24 L 276.76,150.54 L 278.20,148.76 L 279.57,146.91 L 280.90,144.94 Z M 284.72,140.39 L 283.30,151.28 L 283.14,151.03 L 282.97,150.78 L 282.79,150.55 L 282.61,150.32 L 282.43,150.10 L 282.24,149.88 L 282.05,149.68 L 281.85,149.48 L 281.65,149.29 L 281.45,149.10 L 281.24,148.92 L 281.03,148.75 L 280.81,148.59 L 280.59,148.43 L 280.36,148.29 L 280.13,148.14 L 279.90,148.01 L 279.66,147.88 L 279.41,147.76 L 279.17,147.65 L 278.91,147.55 L 278.66,147.45 L 278.40,147.36 L 278.13,147.28 L 277.86,147.20 L 277.59,147.13 L 277.31,147.07 L 277.03,147.02 L 276.74,146.97 L 276.45,146.93 L 276.16,146.90 L 275.86,146.87 L 275.86,146.87 Z" style="fill:#939598;stroke:none" />
+<path d="M 343.9,176.0 L 343.9,236.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,333.3515625,205.5)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="333.3515625" y="209.8">ALDO</tspan></text></g>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="47.8515625" y="65.8">Glucose</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="195.8515625" y="65.8">G6P</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="97.61156249999999" y="33.5">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="146.0915625" y="33.5">ADP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="195.8515625" y="165.8">F6P</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="343.8515625" y="165.8">FBP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="239.7513330078125" y="133.6">ATP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="288.2313330078125" y="133.6">ADP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="343.8515625" y="265.8">GAP</tspan></text>
+<path d="M 325.9,261.5 L 313.1,261.5" style="fill:none;stroke:#339966;stroke-width:1.2;opacity:0.6" marker-end="url(#pt-cofactor-head-339966)" />
+<circle cx="295.9248046875" cy="261.5" r="4" style="fill:#58595b;stroke:#339966;stroke-width:1" />
+</svg></div></div>
+<h3 id="part-2">Part 2</h3>
+<div class="example"><pre><code>GAP[GAP] (shape: none)
+BPG[BPG] (shape: none)
+3PG[3PG] (shape: none)
+PEP[PEP] (shape: none)
+Pyruvate[Pyruvate] (shape: none)
+
+grid (column-gap: auto; row-gap: auto)
+  GAP       BPG       3PG
+  .         .         PEP
+  .         .         Pyruvate
+end
+
+GAP --&gt; BPG : GAPDH (in: NAD⁺; out: NADH)
+BPG --&gt; 3PG : PGK (in: ADP; out: ATP)
+3PG --&gt; PEP : ENO
+PEP --&gt; Pyruvate : PK (in: ADP; out: ATP)
+dot --&gt; GAP (left; color: #58595b)</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="501.6" height="364.1" viewBox="0 0 456 331" font-family="Arial">
+<defs>
+  <marker id="pt-arrow" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-cofactor-head" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:context-stroke;stroke:none" /></marker>
+  <marker id="pt-arrow-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-arrow-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-arrow-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-arrow-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-arrow-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-arrow-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-arrow-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-arrow-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(1.54)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-ed1c24" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#ed1c24;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-231f20" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#231f20;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-339966" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#339966;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-939598" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#939598;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a54786" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a54786;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-808285" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#808285;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-63908f" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#63908f;stroke:none" /></marker>
+  <marker id="pt-cofactor-head-a7a9ac" style="overflow:visible" refX="0" refY="0" orient="auto-start-reverse" markerUnits="userSpaceOnUse" markerWidth="1" markerHeight="1" viewBox="0 0 1 1"><path transform="scale(0.91)" d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z" style="fill:#a7a9ac;stroke:none" /></marker>
+  <linearGradient id="pt-compartment-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d9f0ea" />
+    <stop offset="1" stop-color="#fdf6e3" />
+  </linearGradient>
+</defs>
+<path d="M 96.9,61.5 L 199.2,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="147.4267578125" y="76.3">GAPDH</tspan></text><path d="M 167.20,42.67 L 168.81,43.68 L 167.37,45.91 L 165.92,47.95 L 164.48,49.80 L 162.98,51.54 L 161.39,53.24 L 159.73,54.88 L 158.01,56.42 L 156.27,57.82 L 154.53,59.05 L 152.81,60.07 L 151.13,60.84 L 149.53,61.33 L 148.02,61.50 L 146.73,61.42 L 145.45,61.18 L 144.20,60.79 L 142.96,60.24 L 141.74,59.55 L 140.55,58.73 L 139.37,57.77 L 138.22,56.68 L 137.09,55.47 L 135.98,54.15 L 134.90,52.70 L 133.83,51.15 L 132.78,49.48 L 131.76,47.71 L 130.75,45.84 L 129.77,43.88 L 128.81,41.81 L 127.87,39.66 L 126.95,37.42 L 128.52,36.62 L 129.42,38.82 L 130.34,40.93 L 131.28,42.95 L 132.23,44.86 L 133.21,46.68 L 134.20,48.39 L 135.21,49.99 L 136.23,51.48 L 137.27,52.86 L 138.31,54.11 L 139.37,55.24 L 140.44,56.25 L 141.51,57.13 L 142.59,57.87 L 143.67,58.48 L 144.75,58.96 L 145.84,59.30 L 146.94,59.51 L 148.04,59.58 L 149.31,59.44 L 150.67,59.04 L 152.10,58.40 L 153.60,57.54 L 155.14,56.46 L 156.72,55.18 L 158.31,53.74 L 159.90,52.15 L 161.46,50.45 L 162.97,48.65 L 164.40,46.80 L 165.80,44.84 Z M 169.73,40.39 L 168.09,51.25 L 167.93,50.99 L 167.77,50.75 L 167.60,50.51 L 167.42,50.27 L 167.24,50.05 L 167.06,49.83 L 166.87,49.62 L 166.68,49.42 L 166.49,49.22 L 166.28,49.03 L 166.08,48.85 L 165.87,48.68 L 165.65,48.51 L 165.44,48.35 L 165.21,48.20 L 164.99,48.05 L 164.75,47.91 L 164.52,47.78 L 164.28,47.65 L 164.03,47.54 L 163.78,47.43 L 163.53,47.32 L 163.27,47.23 L 163.00,47.14 L 162.74,47.06 L 162.46,46.98 L 162.19,46.92 L 161.91,46.86 L 161.62,46.80 L 161.33,46.76 L 161.04,46.72 L 160.74,46.69 L 160.74,46.69 Z" style="fill:#939598;stroke:none" />
+<path d="M 251.7,61.5 L 354.9,61.5" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="302.4267578125" y="76.3">PGK</tspan></text><path d="M 322.47,42.67 L 324.08,43.68 L 322.63,45.91 L 321.19,47.95 L 319.74,49.80 L 318.25,51.54 L 316.66,53.24 L 314.99,54.88 L 313.28,56.42 L 311.54,57.82 L 309.80,59.05 L 308.07,60.07 L 306.40,60.84 L 304.79,61.33 L 303.29,61.50 L 302.00,61.42 L 300.72,61.18 L 299.46,60.79 L 298.22,60.24 L 297.01,59.55 L 295.81,58.73 L 294.64,57.77 L 293.49,56.68 L 292.36,55.47 L 291.25,54.15 L 290.16,52.70 L 289.10,51.15 L 288.05,49.48 L 287.03,47.71 L 286.02,45.84 L 285.04,43.88 L 284.08,41.81 L 283.14,39.66 L 282.22,37.42 L 283.78,36.62 L 284.68,38.82 L 285.60,40.93 L 286.54,42.95 L 287.50,44.86 L 288.48,46.68 L 289.47,48.39 L 290.48,49.99 L 291.50,51.48 L 292.53,52.86 L 293.58,54.11 L 294.64,55.24 L 295.70,56.25 L 296.77,57.13 L 297.85,57.87 L 298.94,58.48 L 300.02,58.96 L 301.11,59.30 L 302.20,59.51 L 303.31,59.58 L 304.58,59.44 L 305.94,59.04 L 307.37,58.40 L 308.87,57.54 L 310.41,56.46 L 311.99,55.18 L 313.58,53.74 L 315.17,52.15 L 316.73,50.45 L 318.24,48.65 L 319.67,46.80 L 321.07,44.84 Z M 325.00,40.39 L 323.36,51.25 L 323.20,50.99 L 323.03,50.75 L 322.86,50.51 L 322.69,50.27 L 322.51,50.05 L 322.33,49.83 L 322.14,49.62 L 321.95,49.42 L 321.75,49.22 L 321.55,49.03 L 321.35,48.85 L 321.14,48.68 L 320.92,48.51 L 320.70,48.35 L 320.48,48.20 L 320.25,48.05 L 320.02,47.91 L 319.78,47.78 L 319.54,47.65 L 319.30,47.54 L 319.05,47.43 L 318.79,47.32 L 318.53,47.23 L 318.27,47.14 L 318.00,47.06 L 317.73,46.98 L 317.46,46.92 L 317.17,46.86 L 316.89,46.80 L 316.60,46.76 L 316.30,46.72 L 316.01,46.69 L 316.01,46.69 Z" style="fill:#939598;stroke:none" />
+<path d="M 385.9,76.0 L 385.9,155.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,375.4267578125,115)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="375.4267578125" y="119.3">ENO</tspan></text></g>
+<path d="M 385.9,195.0 L 385.9,274.0" style="fill:none;stroke:#339966;stroke-width:2.2" marker-end="url(#pt-arrow-339966)" /><g transform="rotate(90,375.4267578125,234)"><text style="font-size:13px;fill:#ed1c24;text-anchor:middle;font-style:italic"><tspan x="375.4267578125" y="238.3">PK</tspan></text></g><path d="M 404.22,248.97 L 403.21,250.21 L 400.98,249.10 L 398.94,247.99 L 397.10,246.88 L 395.37,245.73 L 393.70,244.53 L 392.12,243.28 L 390.66,242.00 L 389.34,240.71 L 388.19,239.41 L 387.24,238.12 L 386.53,236.86 L 386.08,235.65 L 385.93,234.50 L 386.00,233.51 L 386.24,232.53 L 386.64,231.56 L 387.18,230.61 L 387.87,229.68 L 388.70,228.76 L 389.66,227.86 L 390.74,226.98 L 391.95,226.11 L 393.28,225.26 L 394.72,224.42 L 396.28,223.60 L 397.94,222.80 L 399.71,222.01 L 401.58,221.24 L 403.55,220.49 L 405.61,219.75 L 407.77,219.03 L 410.01,218.32 L 410.81,219.52 L 408.61,220.21 L 406.50,220.92 L 404.48,221.64 L 402.56,222.38 L 400.75,223.13 L 399.04,223.89 L 397.43,224.66 L 395.94,225.45 L 394.57,226.24 L 393.31,227.05 L 392.18,227.86 L 391.18,228.67 L 390.30,229.50 L 389.55,230.33 L 388.94,231.16 L 388.46,231.99 L 388.12,232.83 L 387.92,233.67 L 387.85,234.51 L 387.98,235.49 L 388.34,236.51 L 388.93,237.59 L 389.74,238.71 L 390.75,239.86 L 391.95,241.04 L 393.32,242.23 L 394.84,243.42 L 396.50,244.59 L 398.25,245.73 L 400.09,246.82 L 402.06,247.89 Z M 407.04,251.17 L 396.07,250.74 L 396.30,250.55 L 396.53,250.36 L 396.75,250.16 L 396.96,249.96 L 397.16,249.76 L 397.36,249.56 L 397.55,249.35 L 397.73,249.13 L 397.90,248.92 L 398.07,248.70 L 398.22,248.47 L 398.37,248.24 L 398.52,248.01 L 398.65,247.78 L 398.78,247.54 L 398.90,247.30 L 399.01,247.05 L 399.12,246.80 L 399.21,246.55 L 399.30,246.29 L 399.39,246.03 L 399.46,245.77 L 399.53,245.50 L 399.59,245.23 L 399.64,244.95 L 399.68,244.67 L 399.72,244.39 L 399.74,244.10 L 399.77,243.82 L 399.78,243.52 L 399.78,243.22 L 399.78,242.92 L 399.78,242.92 Z" style="fill:#939598;stroke:none" />
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="75.9267578125" y="65.8">GAP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="230.9267578125" y="65.8">BPG</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="385.9267578125" y="65.8">3PG</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="122.87294921875" y="33.5">NAD<tspan style="font-size:70%;baseline-shift:super">+</tspan></tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="173.17294921875" y="33.5">NADH</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="278.1400390625" y="33.5">ADP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="328.4400390625" y="33.5">ATP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="385.9267578125" y="184.8">PEP</tspan></text>
+<text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="385.9267578125" y="303.8">Pyruvate</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="421.6767578125" y="217.3">ADP</tspan></text>
+<text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="420.6767578125" y="258.3">ATP</tspan></text>
+<path d="M 36.0,61.5 L 48.8,61.5" style="fill:none;stroke:#339966;stroke-width:1.2;opacity:0.6" marker-end="url(#pt-cofactor-head-339966)" />
+<circle cx="28" cy="61.5" r="4" style="fill:#58595b;stroke:#339966;stroke-width:1" />
+</svg></div></div>
+<p>The figure was cut at GAP, so GAP is in both parts. The dots show that the pathway goes on: one leaves Part 1, and one arrives in Part 2. A dot has the same color in both parts.</p>
+<h3 id="change-a-part">Change a part</h3>
+<p>Each part is hand-built: every place is written in it, and yours to change.</p>
+<p>In the playground, copy a part you changed before you split again. On the command line (<a href="start.html#in-progress">in progress</a>), it is kept.</p>
+<h3 id="what-can-be-split">What can be split</h3>
+<p>Only a dynamic figure, one with a <code>direction</code> line. PathwayAid never cuts inside a cycle or a <code>group</code>, so a figure that is mostly one cycle can&#39;t be split. The playground then shows no <strong>Split into parts</strong> button.</p>
+
+  </article>
+</div>
+<footer class="site-foot">
+  <p>© 2026 Basil Shorrosh. Free to use. The figures you make are yours.</p>
+  <a href="licenses.txt">Licenses</a>
+</footer>
+</body>
+</html>

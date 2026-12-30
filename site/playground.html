@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PathwayAid playground</title>
+<!-- Written by npm run build from site/pages/playground/: edit that, not this. -->
+<meta name="description" content="Write the reactions, and PathwayAid arranges and draws the figure in your browser. Free to use.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PathwayAid">
+<meta property="og:title" content="PathwayAid playground">
+<meta property="og:description" content="Write the reactions, and PathwayAid arranges and draws the figure in your browser. Free to use.">
+<meta property="og:image" content="https://bshorrosh.github.io/pathwayaid/site/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="../dist/site/head.js?v=f72676c459"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles/site.css?v=c332931c68">
+<link rel="stylesheet" href="styles/playground.css?v=d56235932d">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b><svg class="logo-p" viewBox="7 -4 50 64" aria-hidden="true"><path class="ln" d="M18 10V46M18 10H40A10 10 0 0 1 50 20V24A10 10 0 0 1 40 34H31"/><path class="hd" d="M10 44 18 54 26 44ZM32 26 22.5 34 32 42Z"/><rect class="en" x="18" y="-1.5" width="24" height="4.5" rx="2.25"/></svg><span class="sr-only">P</span>athway<span class="aid">Aid</span></b><small>Pathway figures from plain text</small></div>
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Playground</a>
+    <a href="start.html">Guide</a>
+  </nav>
+  <div class="theme-pick" role="group" aria-label="Theme">Theme
+    <div><button type="button" data-theme-pick="system">System</button><button type="button" data-theme-pick="light">Light</button><button type="button" data-theme-pick="dark">Dark</button></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="examples" aria-label="Examples">
+    <button type="button" id="ownFigure" aria-pressed="false">My pathway</button>
+    <button type="button" class="btn" id="newFigure">Start new pathway</button>
+    <h2>Examples</h2>
+    <p>Pick one, then change its text.</p>
+    <div id="examples"></div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div>
+        <div class="group" id="group"></div>
+        <h1 id="title">Playground</h1>
+        <p id="note"></p>
+      </div>
+      <div class="controls">
+        <label id="lookRow">Look <select id="look"></select></label>
+        <div class="splitting" id="splitting" hidden>
+          <div class="split-row">
+            <label title="how many parts: Auto cuts only a figure over 20 reactions, in parts of 20 at most">Parts <select id="partCount">
+              <option value="">Auto</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select></label>
+            <button class="btn go" id="split" title="cut the figure into linked parts">Split into parts</button>
+          </div>
+          <span class="split-note" id="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="themes" id="themesRow" hidden><span>Themes</span><span id="themes" class="themes"></span></div>
+
+    <div class="sheet">
+      <section class="pane text" aria-label="Your .pway">
+        <div class="bar"><h2>Your .pway</h2><span class="aside" id="saved"></span></div>
+        <div class="editor">
+          <div class="gutter" id="gutter" aria-hidden="true"></div>
+          <pre id="shade" aria-hidden="true"></pre>
+          <textarea id="src" spellcheck="false" aria-label="pathwayaid text"></textarea>
+        </div>
+      </section>
+
+      <section class="pane drawing" aria-label="Drawing">
+        <div class="bar">
+          <h2>Drawing</h2>
+          <div class="dirs" id="directions" role="group" aria-label="Direction">Direction
+            <div>
+              <button type="button" data-dir="TB" title="top to bottom">TB ↓</button><button type="button" data-dir="LR" title="left to right">LR →</button><button type="button" data-dir="RL" title="right to left">RL ←</button><button type="button" data-dir="BT" title="bottom to top">BT ↑</button>
+            </div>
+          </div>
+          <div class="zoom" id="zoom" role="group" aria-label="Zoom">
+            <button type="button" class="btn" data-zoom="out" aria-label="Zoom out" title="Zoom out (Ctrl/⌘ + scroll)">−</button>
+            <span class="zoom-level" aria-live="polite">100%</span>
+            <button type="button" class="btn" data-zoom="in" aria-label="Zoom in" title="Zoom in (Ctrl/⌘ + scroll)">+</button>
+            <button type="button" class="btn" data-zoom="fit">Fit</button>
+            <button type="button" class="btn" id="enlarge" aria-label="Larger view" title="Larger view (or click the drawing)">⤢</button>
+          </div>
+        </div>
+        <div class="plate" id="view"></div>
+        <div class="foot">
+          <span id="drawnNote"></span>
+          <div class="downloads">
+            <button type="button" class="btn" id="downloadSvg">Download SVG</button>
+            <button type="button" class="btn" id="downloadPng">Download PNG</button>
+          </div>
+        </div>
+        <div class="values">
+          <div class="bar">
+            <div><h2>Values used</h2><p>The places and spacing PathwayAid chose. Copy a line into your text to keep that value, or copy them all to take over the figure and move things yourself. <a href="dynamic.html#take-over-a-dynamic-figure" target="_blank" rel="noopener">How to use the values</a></p></div>
+            <button type="button" class="btn" id="copyValues">Copy</button>
+          </div>
+          <pre id="valuesUsed"></pre>
+        </div>
+      </section>
+    </div>
+
+    <h2 id="partsTitle" hidden>Finished instructions</h2>
+    <div id="parts"></div>
+  <footer class="site-foot">
+  <p>© 2026 Basil Shorrosh. Free to use. The figures you make are yours.</p>
+  <a href="licenses.txt">Licenses</a>
+</footer>
+
+</main>
+</div>
+
+<!-- One part of a split figure: its text and its drawing (parts.ts fills one for each). -->
+<template id="partRow">
+  <div class="sheet">
+    <section class="pane text">
+      <div class="bar"><h2 class="part-name"></h2><button type="button" class="btn" data-act="copy-text">Copy</button></div>
+      <div class="editor"><div class="gutter" aria-hidden="true"></div><pre aria-hidden="true"></pre><textarea spellcheck="false"></textarea></div>
+    </section>
+    <section class="pane drawing">
+      <div class="bar">
+        <h2>Drawing</h2>
+        <div class="chips" role="group" aria-label="Drawing actions">
+          <button type="button" class="btn" data-act="svg">Download SVG</button><button type="button" class="btn" data-act="png">Download PNG</button><button type="button" class="btn" data-act="big" aria-label="Larger view" title="Larger view (or click the drawing)">⤢</button>
+        </div>
+      </div>
+      <div class="out"></div>
+      <div class="values">
+        <div class="bar">
+          <div><h2>Values used</h2><p>Copy a line into this part's text to keep that value.</p></div>
+          <button type="button" class="btn" data-act="copy-values">Copy</button>
+        </div>
+        <pre class="part-values"></pre>
+      </div>
+    </section>
+  </div>
+</template>
+
+<dialog id="big" aria-labelledby="bigTitle">
+  <div class="bar">
+    <h2 id="bigTitle">Drawing</h2>
+    <div class="right">
+      <div class="zoom" id="bigZoom" role="group" aria-label="Zoom">
+        <button type="button" class="btn" data-zoom="out" aria-label="Zoom out" title="Zoom out (Ctrl/⌘ + scroll)">−</button>
+        <span class="zoom-level" aria-live="polite">100%</span>
+        <button type="button" class="btn" data-zoom="in" aria-label="Zoom in" title="Zoom in (Ctrl/⌘ + scroll)">+</button>
+        <button type="button" class="btn" data-zoom="fit">Fit</button>
+      </div>
+      <button type="button" class="btn" id="bigClose">Close</button>
+    </div>
+  </div>
+  <div class="plate" id="bigView"></div>
+</dialog>
+
+<script src="../dist/pathwayaid.browser.js?v=0eff44c526"></script>
+<script src="examples.js?v=ff11220dd9"></script>
+<script src="../dist/site/playground.js?v=f16d4c1da2"></script>
+</body>
+</html>
