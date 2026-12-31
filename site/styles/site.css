@@ -51,13 +51,11 @@ h1, h2, h3 { margin:0; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .brand small { font-size:13px; color:var(--muted); }
 .top nav { display:flex; gap:4px; flex-grow:1; }
-/* What a visitor can say about the site: a star, or a message. */
-.say { display:flex; align-items:center; gap:16px; font-size:13px; }
-.say a { color:var(--ink); text-decoration:none; } .say a:hover { text-decoration:underline; }
-.say .star { display:flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--field); border-radius:8px; font-weight:500; }
-.star svg { color:var(--chain); }
-.say .star:hover { background:var(--well); text-decoration:none; }
-.star:hover svg { fill:currentColor; }
+/* What a visitor can say about the site: a message, or a star. */
+.say { display:flex; gap:8px; }
+.say a { display:flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--field); border-radius:8px; background:var(--sheet); font-size:13px; font-weight:500; color:var(--ink); text-decoration:none; }
+.say a:hover { background:var(--hover); border-color:var(--chain); }
+.say svg { color:var(--chain); }
 .theme-pick { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--soft); }
 .theme-pick > div { display:flex; border:1px solid var(--field); border-radius:8px; background:var(--well); padding:3px; gap:2px; }
 .theme-pick button { min-height:34px; padding:0 10px; border:0; border-radius:6px; background:transparent; color:var(--soft); font-size:13px; }
@@ -71,7 +69,8 @@ h1, h2, h3 { margin:0; }
 /* The bar on one row as long as it can be: first without its few words about the site, then with
    shorter names (on a phone, two rows). */
 @media (max-width:1160px) { .brand small { display:none; } }
-@media (max-width:900px) { .top { gap:8px 16px; padding:10px 20px; } .top .wide { display:none; } }
+@media (max-width:900px) { .top { gap:8px 16px; padding:10px 20px; } .top .wide { display:none; } .say a { padding:6px 9px; } }
+@media (max-width:480px) { .top { gap:8px 10px; padding:10px 14px; } .say a:first-child svg { display:none; } }
 /* The foot stays in view at the bottom of the window (not on a phone, where the page's end has it). */
 .site-foot { position:sticky; bottom:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; padding:7px 28px; background:var(--sheet); border-top:1px solid var(--rule); font-size:13px; color:var(--muted); }
 @media (max-width:720px) { .site-foot { position:static; } }
