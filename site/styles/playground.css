@@ -51,12 +51,12 @@ select { min-height:40px; padding:0 10px; border:1px solid var(--field); border-
 .bar h2 { font-size:14px; font-weight:600; }
 .bar .aside { font-size:13px; color:var(--muted); }
 
-/* The editor: a colored copy of the text under a transparent textarea, both on the same grid. */
+/* The editor: a transparent textarea under a colored copy of its text, both on the same grid: selecting highlights behind the text. */
 /* The text scrolls inside the editor, which fits the window below the top bar (at least 460px). */
 .editor { position:relative; flex-grow:1; display:grid; grid-template-rows:minmax(0, 1fr); min-height:460px;
   height:calc(100vh - var(--top-h, 69px) - 150px); font:12px/1.8 var(--mono); }
 .editor > * { grid-area:1 / 1; margin:0; padding:14px 16px 20px 56px; border:0; font:inherit; white-space:pre; overflow:auto; tab-size:2; }
-.editor pre { color:var(--ink); pointer-events:none; overflow:hidden; }
+.editor pre { z-index:1; color:var(--ink); pointer-events:none; overflow:hidden; }
 .editor textarea { resize:none; background:transparent; color:transparent; caret-color:var(--ink); outline:none; }
 .editor textarea::selection { background:var(--select); color:transparent; }
 .editor:focus-within { box-shadow:inset 0 0 0 2px var(--chain); }
