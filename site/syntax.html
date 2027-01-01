@@ -51,8 +51,8 @@
         <li><a href="#add-the-next-step">Add the next step</a></li>
         <li><a href="#choose-the-direction">Choose the direction</a></li>
         <li><a href="#use-full-names">Use full names</a></li>
-        <li><a href="#add-cofactors">Add cofactors</a></li>
-        <li><a href="#add-several-cofactors">Add several cofactors</a></li>
+        <li><a href="#add-cofactors-and-other-molecules">Add cofactors and other molecules</a></li>
+        <li><a href="#add-several-at-once">Add several at once</a></li>
         <li><a href="#add-a-compartment">Add a compartment</a></li>
         <li><a href="#put-one-compartment-in-another">Put one compartment in another</a></li>
     </ul></details>
@@ -331,7 +331,7 @@ F6P --&gt; F16BP : PFK</code></pre><div class="pathwayaid-figure"><svg xmlns="ht
 </svg></div></div>
 <p>Put the full name in <code>[ ]</code> the first time. After that, write only the short one.</p>
 <p>The short name can&#39;t have spaces.</p>
-<h3 id="add-cofactors">Add cofactors</h3>
+<h3 id="add-cofactors-and-other-molecules">Add cofactors and other molecules</h3>
 <div class="example"><pre><code>direction LR
 Glucose --&gt; G6P : Hexokinase (in: ATP; out: ADP)</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="290.4" height="105.6" viewBox="0 0 264 96" font-family="Arial">
 <defs>
@@ -365,7 +365,8 @@ Glucose --&gt; G6P : Hexokinase (in: ATP; out: ADP)</code></pre><div class="path
 <text style="font-size:10px;fill:#939598;text-anchor:middle"><tspan x="164.9915625" y="33.5">ADP</tspan></text>
 </svg></div></div>
 <p><code>in</code> goes into the reaction. <code>out</code> comes out. Put <code>;</code> between them.</p>
-<h3 id="add-several-cofactors">Add several cofactors</h3>
+<p>Some of these are cofactors, like ATP. Others are extra substrates or byproducts, like HCO₃⁻ and CO₂. Write them all the same way.</p>
+<h3 id="add-several-at-once">Add several at once</h3>
 <div class="example"><pre><code>direction LR
 Pyruvate --&gt; AcCoA[Acetyl-CoA] : PDH (in: CoA, NAD⁺; out: CO₂, NADH)</code></pre><div class="pathwayaid-figure"><svg xmlns="http://www.w3.org/2000/svg" width="330.0" height="119.9" viewBox="0 0 300 109" font-family="Arial">
 <defs>
@@ -1272,7 +1273,7 @@ AcCoA --&gt; Citrate : CSY</code></pre><div class="pathwayaid-figure"><svg xmlns
 <text style="font-size:13px;fill:#231f20;text-anchor:middle;font-style:italic"><tspan x="349.65625" y="35.8">Citrate</tspan></text>
 </svg></div></div>
 <p>Use a color name (<code>tomato</code>) or a code (<code>#ff6347</code>).</p>
-<p>A molecule that is also a cofactor gets the same color in both places by itself.</p>
+<p>A molecule used on a main arrow and also in an <code>in</code> or <code>out</code> gets the same color in both places by itself.</p>
 <h3 id="color-a-compartment">Color a compartment</h3>
 <div class="example"><pre><code>theme mito (fill: #fde3d6; border: #f7a37c; label: #e8622a)
 direction LR
