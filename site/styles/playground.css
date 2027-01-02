@@ -53,7 +53,7 @@ select { min-height:40px; padding:0 10px; border:1px solid var(--field); border-
 
 /* The editor: a transparent textarea under a colored copy of its text, both on the same grid: selecting highlights behind the text. */
 /* The text scrolls inside the editor, which fits the window below the top bar (at least 460px). */
-.editor { position:relative; flex-grow:1; display:grid; grid-template-rows:minmax(0, 1fr); min-height:460px;
+.editor { position:relative; flex-grow:1; display:grid; grid-template:minmax(0, 1fr) / minmax(0, 1fr); min-height:460px;
   height:calc(100vh - var(--top-h, 69px) - 150px); font:12px/1.8 var(--mono); }
 .editor > * { grid-area:1 / 1; margin:0; padding:14px 16px 20px 56px; border:0; font:inherit; white-space:pre; overflow:auto; tab-size:2; }
 .editor pre { z-index:1; color:var(--ink); pointer-events:none; overflow:hidden; }
